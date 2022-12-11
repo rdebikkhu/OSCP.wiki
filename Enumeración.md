@@ -5,7 +5,8 @@
 
 ## opciones
 
-** -p-**  todos los puertos. 
+** -p-**  
+todos los puertos. 
 
 **--open**
 
