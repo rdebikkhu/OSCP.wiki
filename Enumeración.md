@@ -13,10 +13,8 @@
 
 `-min-rate`  numero paquetes por segundos: 5000 es para ir rapido.
 
-**-vvv **  triple verbose imprime más información sobre el scaneo y a su vez lo muestra segun hace el descubrimiento.
+`-n` no aplique resolucion dns.
 
-** -n **  no aplique resolucion dns.
+`-pn `no ping para el descubrimiento de equipos.
 
-** -pn**  no ping para el descubrimiento de equipos.
-
-** -oG**  Salida grep "investigar salida -oX xml".
+`-oG` Salida grep "investigar salida -oX xml".
