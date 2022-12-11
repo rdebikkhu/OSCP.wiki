@@ -15,6 +15,6 @@
 
 `-n` no aplique resolucion dns.
 
-`-pn `no ping para el descubrimiento de equipos.
+`-pn` no ping para el descubrimiento de equipos.
 
 `-oG` Salida grep "investigar salida -oX xml".
