@@ -7,7 +7,7 @@
 
 `-p-` todos los puertos. 
 
-`--open`
+`--open` puertos abiertos.
 
 `-sS` sondeo tipo sync sigiloso: El sondeo SYN es relativamente sigiloso y poco molesto, ya que no llega a completar las conexiones TCP.
 
@@ -17,6 +17,6 @@
 
 ** -n **  no aplique resolucion dns.
 
-** -pn**  no ping para el descubrimiento de equipos
+** -pn**  no ping para el descubrimiento de equipos.
 
-** -oG**  Salida grep "investigar salida -oX xml"
+** -oG**  Salida grep "investigar salida -oX xml".
