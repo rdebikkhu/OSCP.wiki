@@ -14,3 +14,20 @@ no se mostraran los errores en el shell.
 ***
 
 `ls -la` muestra enlaces simbolicos
+
+
+***
+
+Busqueda de archivos con  permisos Suid de grupo o de usuario para posibles escaladas:
+
+`find / -perm -4000 -ls` para  SUID
+
+`find / -perm -2000 -ls` para  SGUID
+
+O agrupamos los dos permisos entre paréntesis con el caracter de escape '\' y con la opción '-o' que indica 'este o aquel' un or booleno.
+
+`#> find / \( -perm -4000 -o -perm 2000 \) -ls `
+
+Como los listados suelen ser bastante largos, puedes redireccionar la salida del comando a un archivo con '>', para ser analizado con calma.
+
+`#> find / \( -perm -4000 -o -perm 2000 \) -ls > archivos_con_suid_sgid.txt`
