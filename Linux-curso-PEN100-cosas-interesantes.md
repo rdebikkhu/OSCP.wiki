@@ -22,7 +22,7 @@ Busqueda de archivos con  permisos Suid de grupo o de usuario para posibles esca
 
 `find / -perm -4000 -ls` para  SUID
 
-`find / -perm -2000 -ls` para  SGUID
+`find / -perm -2000 -ls` para  SGID
 
 O agrupamos los dos permisos entre paréntesis con el caracter de escape '\' y con la opción '-o' que indica 'este o aquel' un or booleno.
 
