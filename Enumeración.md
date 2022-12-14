@@ -1,7 +1,7 @@
 # Comandos básicos Nmap:
 ## comando fav de Alex murga
 
-`### > nmap -p- --open -sS -min-rate 5000 -vvv -n -Pn <DIR_IP> -oG <fichero de salida>`
+`### > nmap -p- --open -sS --min-rate 5000 -vvv -n -Pn <DIR_IP> -oG <fichero de salida>`
 
 ## opciones
 
