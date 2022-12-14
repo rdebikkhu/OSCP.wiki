@@ -3,7 +3,7 @@
 
 `### > nmap -p- --open -sS --min-rate 5000 -vvv -n -Pn <DIR_IP> -oG <fichero de salida>`
 
-## opciones
+### Opciones
 
 `-p-` todos los puertos. 
 
@@ -23,7 +23,7 @@
 
 `### > nmap -p<OPEN_PORTS> -sCV <DIR_IP> -oN <fichero de salida>`
 
-## opciones
+### Opciones
 
 `-p<OPEN_PORTS>` todos los puertos abiertos separados por comas. 
 
