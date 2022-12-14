@@ -1,4 +1,4 @@
-# Comandos básicos Nmap:
+# Comandos básicos Nmap para realizar una enumeración:
 ## Comando NMAP para comprobar todos los puertos de una máquina
 
 `### > nmap -p- --open -sS --min-rate 5000 -vvv -n -Pn <DIR_IP> -oG <fichero de salida>`
