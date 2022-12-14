@@ -1,5 +1,5 @@
 # Comandos básicos Nmap:
-## comando fav de Alex murga
+## Comando NMAP para comprobar todos los puertos de una máquina
 
 `### > nmap -p- --open -sS --min-rate 5000 -vvv -n -Pn <DIR_IP> -oG <fichero de salida>`
 
@@ -17,4 +17,16 @@
 
 `-pn` no ping para el descubrimiento de equipos.
 
-`-oG` Salida grep "investigar salida -oX xml".
+`-oG` Salida en formato grepeable "investigar salida -oX xml".
+
+## Comando NMAP para comprobar a fondo los puertos abiertos de una máquina
+
+`### > nmap -p<OPEN_PORTS> -sCV <DIR_IP> -oN <fichero de salida>`
+
+## opciones
+
+`-p<OPEN_PORTS>` todos los puertos abiertos separados por comas. 
+
+`-sCV` sondeo tipo sC y sV. sC ejecuta una serie de scripts de reconocimientos y sV intentará saber la versión de los servicios que se ejecutan en cada puerto.
+
+`-oN` Salida en formato de lectura humana (Sencillo de leer).
