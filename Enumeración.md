@@ -23,7 +23,7 @@
 
 `### > nmap -p<OPEN_PORTS> -sCV <DIR_IP> -oN <fichero de salida>`
 
-### Opciones
+#### Opciones
 
 `-p<OPEN_PORTS>` todos los puertos abiertos separados por comas. 
 
