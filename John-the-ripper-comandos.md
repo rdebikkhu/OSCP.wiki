@@ -1,0 +1,1 @@
+john --wordlist=[path_to_rockyou.txt] hash.txt
