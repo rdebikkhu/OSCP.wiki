@@ -15,6 +15,9 @@ no se mostraran los errores en el shell.
 
 `ls -la` muestra enlaces simbolicos
 
+***
+
+
 
 ***
 
@@ -31,3 +34,7 @@ O agrupamos los dos permisos entre paréntesis con el caracter de escape '\' y c
 Como los listados suelen ser bastante largos, puedes redireccionar la salida del comando a un archivo con '>', para ser analizado con calma.
 
 `#> find / \( -perm -4000 -o -perm 2000 \) -ls > archivos_con_suid_sgid.txt`
+
+
+***
+for user in $(cut -f1 -d: /etc/passwd); do crontab -u $user -l; done ver todos los crontab por usuario
