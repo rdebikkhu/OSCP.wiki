@@ -42,4 +42,5 @@ for user in $(cut -f1 -d: /etc/passwd); do crontab -u $user -l; done ver todos l
 ***
 # Elevaciones de privilegios.
 Se puede ver los privilegios que tiene la cuenta actual con respecto al uso de /bin/sudo con el siguiente comando.
+
     sudo -l
