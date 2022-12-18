@@ -17,7 +17,7 @@ no se mostraran los errores en el shell.
 
 ***
 
-Podemos recuperar los registros del kernel con el comando dmesg .
+Podemos recuperar los registros del kernel con el comando `dmesg `.
 
 ***
 
