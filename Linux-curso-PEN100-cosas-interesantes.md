@@ -38,3 +38,8 @@ Como los listados suelen ser bastante largos, puedes redireccionar la salida del
 
 ***
 for user in $(cut -f1 -d: /etc/passwd); do crontab -u $user -l; done ver todos los crontab por usuario
+
+***
+# Elevaciones de privilegios.
+
+    sudo -l
