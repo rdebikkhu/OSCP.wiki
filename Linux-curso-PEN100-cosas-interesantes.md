@@ -51,4 +51,4 @@ Hay que mirar la versión de sudo, porque puede ser vulnerable:
 
 Mirar si tiene instalado doas, que es una herramienta similar a SUDO.
 
-    apt list doas
+    find / -name *doas* 2>/dev/null
