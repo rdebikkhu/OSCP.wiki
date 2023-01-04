@@ -44,3 +44,11 @@ for user in $(cut -f1 -d: /etc/passwd); do crontab -u $user -l; done ver todos l
 Se puede ver los privilegios que tiene la cuenta actual con respecto al uso de /bin/sudo con el siguiente comando.
 
     sudo -l
+
+Hay que mirar la versión de sudo, porque puede ser vulnerable:
+
+    sudo -V
+
+Mirar si tiene instalado doas, que es una herramienta similar a SUDO.
+
+    apt list doas
