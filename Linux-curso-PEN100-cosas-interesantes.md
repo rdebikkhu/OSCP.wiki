@@ -40,7 +40,7 @@ Como los listados suelen ser bastante largos, puedes redireccionar la salida del
 for user in $(cut -f1 -d: /etc/passwd); do crontab -u $user -l; done ver todos los crontab por usuario
 
 ***
-# Elevaciones de privilegios.
+# Elevaciones de privilegios en Linux.
 Se puede ver los privilegios que tiene la cuenta actual con respecto al uso de /bin/sudo con el siguiente comando.
 
     sudo -l
