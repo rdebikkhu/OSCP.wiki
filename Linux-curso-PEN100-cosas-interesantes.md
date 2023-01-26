@@ -55,7 +55,9 @@ Mirar si tiene instalado doas, que es una herramienta similar a SUDO.
 
 Busqueda de archivos con  permisos Suid de grupo o de usuario para posibles escaladas:
 > Para  SUID
+
     find / -perm -4000 -ls
 
 > para  SGID
+
     find / -perm -2000 -ls
