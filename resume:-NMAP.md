@@ -35,7 +35,9 @@ grep Up si creamos un archivo grepeable para ver los host activos.
 nmap mostrara el sistema operativo del host si lo conoce. sí no lo tiene claro no lo muestra, podemos forzar esto con --osscan-guess.
 muchos fw o elementos de red cambian las cabeceras pudiendo alterar esto.
 
--A para un análisis de servicios con opciones adicionales
+## -A para un análisis de servicios con opciones adicionales
+
+## NSE Nmap Scripting Engine
 
 Podemos ussar scripts para funciones de nmap como descubrir cabeceras http o titulos de las páginas...   /usr/share/nmap/scripts estos se encuentras en esa ruta.
 
