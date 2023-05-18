@@ -26,3 +26,9 @@ En SNMP es destacable el uso de MIB MANAGEMENT INFORMATION BASE, es una base de 
 <blockquote style="box-sizing: border-box; margin: 0px 0px 1rem; color: rgb(255, 255, 255); font-family: Inter, sans-serif; font-size: 14px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: left; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(26, 18, 37); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><p style="box-sizing: border-box; margin-top: 0px; margin-bottom: 8px; color: var(--main-font-color); font-size: 12px; line-height: 21px; font-family: Inter; text-align: center; font-style: italic;"><font style="box-sizing: border-box; vertical-align: inherit;"><font style="box-sizing: border-box; vertical-align: inherit;">Tabla 1: valores MIB de SNMP de Windows</font></font></p></blockquote><!--EndFragment-->
 </body>
 </html>
+podemos usar onesixtyone para intentar encontrar alguna maquina que tenga las cadenas por defecto mencionadas
+echo public > community
+echo private >> community
+echo manager >> community
+for ip in $(seq 1 254); do echo 192.168.50.$ip; done > ips
+onesixtyone -c community -i ips
