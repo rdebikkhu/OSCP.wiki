@@ -20,6 +20,26 @@ Codigo NO vulnerable:
 
 `include(‘pagina.php’);`
 
+Cuando queremos introducir un archivo, es interesante saber la estructura de la maquina por dentro, podemos fuzzear un poco con la listas de seclists en busqueda de algún directorio donde ya sea a través de crear logs como peticiones con codigo incrustado para luego leerlos, o si la pagina web nos da la oportunidad de subir algún archivo, saber donde se guarda ese archivo.
+
+primero creamos un archivo con una url valida y otra no valida, la diferencia puede ser el leght o el codigo de respuesta. del wfuzz:
+
+wfuzz -c -z file,prueba.txt http://IP/ejemplo/ejemplo.php?file=../../../../..FUZZ 
+
+![image](https://github.com/rdebikkhu/OSCP/assets/120308684/1f0243c8-2b18-478a-a161-39e35c0d8c7c)
+
+con esto creamos el siguiente comando: 
+wfuzz --hw 108 -c -z file,prueba.txt http://IP/ejemplo/ejemplo.php?file=../../../../..FUZZ 
+
+para evitar los invalidos
+
+
+
+
+
+
+
+
 Una vez detectada, podemos usar "Responder" para capturar el hash ntlm.
 Para esto tenemos que poner responder a la escucha, y en vistar la web para que se comunique con nuestro responder a la escucha.
 
