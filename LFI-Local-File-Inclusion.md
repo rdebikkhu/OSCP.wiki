@@ -39,7 +39,8 @@ echo'<?php system(reverse shell) ?>'
 
 como por ejemplo esta reverse shell de nc con un payload de https://github.com/swisskyrepo/PayloadsAllTheThings/blob/master/Methodology%20and%20Resources/Bind%20Shell%20Cheatsheet.md
 
-![image](https://github.com/rdebikkhu/OSCP/assets/120308684/ddedd47b-3c19-48bb-a843-15ac8a9b9503)
+![image](https://github.com/rdebikkhu/OSCP/assets/120308684/ed7de47a-4b75-4059-8280-f2c4d835bc24)
+
 
 
 
