@@ -35,11 +35,12 @@ para evitar los invalidos
 
  para crear un archivo envenenado oculto en una imagen podemos hacer lo siguiente:
 
-echo'<?php system(reverse shell) ?>'
+echo'<?php system(reverse shell) ?>' | cat imagenbuena > imagenmala.jpg
 
 como por ejemplo esta reverse shell de nc con un payload de https://github.com/swisskyrepo/PayloadsAllTheThings/blob/master/Methodology%20and%20Resources/Bind%20Shell%20Cheatsheet.md
 
-![image](https://github.com/rdebikkhu/OSCP/assets/120308684/ed7de47a-4b75-4059-8280-f2c4d835bc24)
+![image](https://github.com/rdebikkhu/OSCP/assets/120308684/365e300f-e065-4637-baf5-d2c9bd766cb0)
+
 
 
 
