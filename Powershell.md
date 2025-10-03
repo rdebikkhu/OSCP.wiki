@@ -1,0 +1,1 @@
+$info | Where-Object {$_.PropertyName -like "Cs*"} ----> $_. para acceder a los atributos del objeto.
