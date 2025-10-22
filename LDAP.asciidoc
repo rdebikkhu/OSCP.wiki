@@ -115,10 +115,10 @@ smbmap -H 192.168.19.134 -u 'bk' -p 'pass'
 SMBMap - Samba Share Enumerator v1.10.7 | Shawn Evans - ShawnDEvans@gmail.com
                      https://github.com/ShawnDEvans/smbmap
 
-[*] Detected 1 hosts serving SMB                                                                                                  
-[*] Established 1 SMB connections(s) and 1 authenticated session(s)
+ Detected 1 hosts serving SMB                                                                                                  
+ Established 1 SMB connections(s) and 1 authenticated session(s)
                                                                                                                              
-[+] IP: 192.168.19.134:445      Name: emacorp.local             Status: Authenticated
+IP: 192.168.19.134:445      Name: emacorp.local             Status: Authenticated
         Disk                                                    Permissions     Comment
         ----                                                    -----------     -------
         ADMIN$                                                  NO ACCESS       Admin remota
@@ -127,5 +127,5 @@ SMBMap - Samba Share Enumerator v1.10.7 | Shawn Evans - ShawnDEvans@gmail.com
         IPC$                                                    READ ONLY       IPC remota
         NETLOGON                                                READ ONLY       Recurso compartido del servidor de inicio de sesión 
         SYSVOL                                                  READ ONLY       Recurso compartido del servidor de inicio de sesión 
-[*] Closed 1 connections                                                                        
+opr Closed 1 connections                                                                        
 
