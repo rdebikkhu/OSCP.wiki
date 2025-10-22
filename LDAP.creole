@@ -118,14 +118,14 @@ SMBMap - Samba Share Enumerator v1.10.7 | Shawn Evans - ShawnDEvans@gmail.com
 [*] Detected 1 hosts serving SMB                                                                                                  
 [*] Established 1 SMB connections(s) and 1 authenticated session(s)
                                                                                                                              
-`[+] IP: 192.168.19.134:445      Name: emacorp.local             Status: Authenticated`
-        `Disk                                                    Permissions     Comment`
-        `----                                                    -----------     -------`
-        `ADMIN$                                                  NO ACCESS       Admin remota`
-        `bk                                                      READ, WRITE`
-        `C$                                                      NO ACCESS       Recurso predeterminado`
-        `IPC$                                                    READ ONLY       IPC remota`
-        `NETLOGON                                                READ ONLY       Recurso compartido del servidor de inicio de sesión `
-        `SYSVOL                                                  READ ONLY       Recurso compartido del servidor de inicio de sesión `
-`[*] Closed 1 connections                                                                        `
+[+] IP: 192.168.19.134:445      Name: emacorp.local             Status: Authenticated
+        Disk                                                    Permissions     Comment
+        ----                                                    -----------     -------
+        ADMIN$                                                  NO ACCESS       Admin remota
+        bk                                                      READ, WRITE
+        C$                                                      NO ACCESS       Recurso predeterminado
+        IPC$                                                    READ ONLY       IPC remota
+        NETLOGON                                                READ ONLY       Recurso compartido del servidor de inicio de sesión 
+        SYSVOL                                                  READ ONLY       Recurso compartido del servidor de inicio de sesión 
+[*] Closed 1 connections                                                                        
 
