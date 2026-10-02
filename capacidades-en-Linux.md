@@ -10,12 +10,7 @@ Por qué es una escalada de privilegios
 
 El problema aparece cuando esta capability se asigna a un binario o proceso al que puede acceder un usuario sin privilegios. Las capabilities se pueden fijar sobre ejecutables como atributos del fichero:
 
-## Mitigación
-No concederla salvo necesidad real. Si un servicio necesita cambiar de usuario, normalmente arranca como root y descarta privilegios, en lugar de que un binario sin confianza los adquiera.
-Principio de mínimo privilegio. Si de verdad hace falta, acótala al binario estrictamente necesario y documenta el motivo.
-1. Las 41 capabilities (los privilegios en sí)
 
-No hay una taxonomía oficial del kernel, pero para un post se agrupan bien por área funcional:
 
 Ficheros y permisos (DAC)
 CAP_CHOWN (0), CAP_DAC_OVERRIDE (1), CAP_DAC_READ_SEARCH (2), CAP_FOWNER (3), CAP_FSETID (4), CAP_LINUX_IMMUTABLE (9), CAP_MKNOD (27), CAP_LEASE (28)
@@ -46,30 +41,47 @@ Incluir la auditoría de capabilities (getcap -r /) en los checklists de hardeni
 
 Nivel 1 — root casi directo
 CAP_SETUID — la estrella. setuid(0) + shell = root inmediato. Es el ejemplo de tu post.
+
 CAP_SETGID — menos directo, pero cambiar de grupo permite acceder a recursos protegidos por grupo (p. ej. shadow, docker) y suele ser el segundo paso de una cadena.
+
 CAP_SETFCAP — permite asignar capabilities a ficheros. Te concedes tú mismo cap_setuid+ep sobre un binario y caes en el caso anterior. Muy infravalorada.
+
 CAP_SYS_ADMIN — apodada "el nuevo root" por la cantidad de operaciones que agrupa (montajes, namespaces, etc.). Superficie enorme; casi siempre convertible en escalada o en escape de contenedor.
+
 Nivel 2 — lectura/escritura arbitraria de ficheros
 
 Aquí no obtienes UID 0 directamente, pero lees o escribes cualquier fichero → root por la puerta de atrás.
 
 CAP_DAC_OVERRIDE — ignora los chequeos de permisos de lectura/escritura/ejecución. Escribes en /etc/passwd, /etc/shadow, un cron, un servicio de systemd… y ya está.
+
 CAP_DAC_READ_SEARCH — ignora los chequeos de lectura y de búsqueda en directorios. Lees /etc/shadow para crackear hashes; además es la base del clásico Shocker (escape de contenedor vía open_by_handle_at).
+
 CAP_FOWNER / CAP_CHOWN — manipulan propiedad/permisos de ficheros; se combinan con las anteriores para construir la cadena.
 Nivel 3 — ejecución en contexto privilegiado o en el kernel
+
 CAP_SYS_MODULE — cargar módulos del kernel = ejecución de código arbitrario en anillo 0. Compromiso total; muy relevante en escapes de contenedor.
+
 CAP_SYS_PTRACE — adjuntarse a procesos de root e inyectar código → ejecución como root sin tocar ficheros.
+
 CAP_SYS_RAWIO — acceso de E/S en crudo (/dev/mem, puertos): leer/escribir memoria del kernel o disco directamente.
+
 CAP_BPF / CAP_PERFMON — permiten lecturas de memoria del kernel y trucos con eBPF; superficie creciente y cada vez más mirada.
+
 Nivel 4 — red y post-explotación (no escalada directa, pero oro para lateral movement)
+
 CAP_NET_RAW — sniffing y packet crafting → ARP spoofing, MITM, captura de credenciales en la red.
+
 CAP_NET_ADMIN — reconfigurar interfaces, rutas, firewall → pivoting y evasión.
+
 Especial contenedores (si documentas Docker/K8s)
 
 Las que convierten un contenedor en un escape son principalmente CAP_SYS_ADMIN, CAP_SYS_MODULE, CAP_DAC_READ_SEARCH, CAP_SYS_PTRACE, CAP_SYS_RAWIO y CAP_MKNOD (crear un nodo de dispositivo para leer el disco del host). Es el set que conviene auditar en cualquier --cap-add.
 
-Un par de apuntes para el post, como siempre a verificar por ti:
 
 El cómo se explota cada una está documentado públicamente en GTFOBins (filtrando por "Capabilities") y en HackTricks/PEASS; para el artículo te recomiendo enlazar ahí las técnicas concretas y probar las PoC en tu propio laboratorio, en vez de dar exploits paso a paso.
 La peligrosidad real depende mucho del binario que porte la capability y de la versión del kernel/distro; lo que en un sistema es trivial, en otro puede estar mitigado (seccomp, LSM, no_new_privs). Conviene que lo matices para no simplificar en exceso.
 Para el lado defensivo, el contrapunto natural de esta lista es: getcap -r / en el hardening, CapabilityBoundingSet en systemd y revisión de --cap-add en contenedores.
+
+## Mitigación
+No concederla salvo necesidad real. Si un servicio necesita cambiar de usuario, normalmente arranca como root y descarta privilegios, en lugar de que un binario sin confianza los adquiera.
+Principio de mínimo privilegio. Si de verdad hace falta, acótala al binario estrictamente necesario y documenta el motivo.
