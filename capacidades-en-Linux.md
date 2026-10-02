@@ -79,6 +79,15 @@ El cómo se explota cada una está documentado públicamente en GTFOBins (filtra
 La peligrosidad real depende mucho del binario que porte la capability y de la versión del kernel/distro; lo que en un sistema es trivial, en otro puede estar mitigado (seccomp, LSM, no_new_privs). Conviene que lo matices para no simplificar en exceso.
 Para el lado defensivo, el contrapunto natural de esta lista es: getcap -r / en el hardening, CapabilityBoundingSet en systemd y revisión de --cap-add en contenedores.
 
+# Detección
+bash
+# Buscar capabilities sobre ficheros en todo el sistema
+getcap -r / 2>/dev/null
+
+# Ver las capabilities del proceso actual
+grep Cap /proc/self/status
+capsh --decode=<valor_hex>
+
 ## Mitigación
 No concederla salvo necesidad real. Si un servicio necesita cambiar de usuario, normalmente arranca como root y descarta privilegios, en lugar de que un binario sin confianza los adquiera.
 
