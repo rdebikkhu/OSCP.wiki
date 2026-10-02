@@ -81,10 +81,10 @@ Para el lado defensivo, el contrapunto natural de esta lista es: getcap -r / en 
 
 # Detección
 bash
-# Buscar capabilities sobre ficheros en todo el sistema
+##  Buscar capabilities sobre ficheros en todo el sistema
 getcap -r / 2>/dev/null
 
-# Ver las capabilities del proceso actual
+##  Ver las capabilities del proceso actual
 grep Cap /proc/self/status
 capsh --decode=<valor_hex>
 
